@@ -7,7 +7,7 @@ This repository contains a ROS 2 implementation of the Stanley controller for pa
 - **manuel_kontrol**: Contains the Stanley controller and path builder nodes
   - stanley_publisher.cpp: Stanley path tracking controller
   - path_builder.cpp: Creates a square path with rounded corners
-  - publisher_manuel.cpp: Manual control publisher
+  - publisher_manuel.cpp: Manual control for TurtleSim using WASD keyboard input
 
 ## Usage
 
@@ -22,19 +22,31 @@ source install/setup.bash
 ros2 run turtlesim turtlesim_node
 ```
 
-3. Run the path builder:
-```
-ros2 run manuel_kontrol path_builder
-```
+3. For autonomous path tracking:
+   
+   a. Run the path builder:
+   ```
+   ros2 run manuel_kontrol path_builder
+   ```
 
-4. Run the Stanley controller:
-```
-ros2 run manuel_kontrol stanley_publisher
-```
+   b. Run the Stanley controller:
+   ```
+   ros2 run manuel_kontrol stanley_publisher
+   ```
+
+4. For manual control:
+   ```
+   ros2 run manuel_kontrol publisher_manuel
+   ```
+   - Use WASD keys:
+     - W: Move forward
+     - S: Move backward
+     - A: Rotate counter-clockwise
+     - D: Rotate clockwise
+     - X: Toggle autonomous mode (enables both linear and angular motion)
 
 5. Visualize in RViz (optional):
 ```
 rviz2
 ```
 Add Path display for topics `/stanley_path` and `/turtle_trajectory`
-
