@@ -1,4 +1,4 @@
-# Stanley Controller for TurtleSim
+# roslu_moslu_olaylar - ROS 2 Stanley Controller
 
 This repository contains a ROS 2 implementation of the Stanley controller for path tracking with TurtleSim.
 
